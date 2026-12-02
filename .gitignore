@@ -1,0 +1,21 @@
+# Dados: baixe do Zenodo e descompacte na raiz (ver README)
+dados/
+*.gpkg
+*.parquet
+*.graphml
+*.csv
+*.zip
+
+# Configuração local
+config/config.local.json
+
+# Ambiente Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Sistema
+.DS_Store
+cache/

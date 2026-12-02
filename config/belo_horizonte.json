@@ -1,0 +1,536 @@
+{
+  "cidade": {
+    "nome": "Belo Horizonte",
+    "slug": "belo_horizonte",
+    "uf": "MG",
+    "cd_uf": "31",
+    "cd_mun": "3106200",
+    "crs": "EPSG:31983",
+    "h3_res": 9
+  },
+  "metas": {
+    "n_areas": 90,
+    "modo_selecao": "por_tipologia",
+    "cenario": "v4",
+    "por_tipologia": {
+      "n_urbanos": 90,
+      "espacamento_minimo_m": 600,
+      "espacamento_por_regional": {
+        "HIPERCENTRO": 400
+      },
+      "minimo_urbanos_por_regional": {
+        "HIPERCENTRO": 9
+      },
+      "meta_cobertura": 0.8,
+      "_minimo_urbanos_por_regional": "9 novos + 2 já implantados + 1 em implantação = 12 refúgios no Hipercentro (ADR-0038 e ADR-0040)"
+    },
+    "cota_minima_por_regional": 0,
+    "preferencia_de_origem": [
+      "equipamento_institucional",
+      "parque",
+      "praca_ou_parque",
+      "estacao_de_onibus",
+      "ponto_de_onibus",
+      "intersecao_de_vias"
+    ],
+    "niveis_prioridade": 7,
+    "metodo_quebra": "amplitude_igual",
+    "niveis_elegiveis": [
+      5,
+      6,
+      7
+    ],
+    "distancia_minima_m": 600,
+    "distancia_minima_metrica": "percurso_real",
+    "distancia_minima_fallback_m": 400,
+    "raio_cobertura_m": 800,
+    "saturacao_m": {
+      "distancia_resfriamento": 800
+    },
+    "area_de_busca_m": 300
+  },
+  "pesos": {
+    "calor": 0.3,
+    "vulnerabilidade": 0.25,
+    "arborizacao": 0.15,
+    "distancia_resfriamento": 0.15,
+    "densidade": 0.1,
+    "equipamentos": 0.05
+  },
+  "sentido": {
+    "calor": "direto",
+    "vulnerabilidade": "direto",
+    "arborizacao": "invertido",
+    "distancia_resfriamento": "direto",
+    "densidade": "direto",
+    "equipamentos": "direto"
+  },
+  "vulnerabilidade": {
+    "metodo": "ivs_iqvu_saneamento",
+    "iqvu_ano": 2016,
+    "pesos_componentes": {
+      "iqvu_invertido": 1.0,
+      "saneamento": 1.0,
+      "ivs_saude": 0.0
+    },
+    "salario_minimo_ref": 1212,
+    "teto_renda_salarios_minimos": 2,
+    "winsorizacao": [
+      0.01,
+      0.99
+    ],
+    "componentes": {
+      "renda": {
+        "tipo": "razao_invertida_com_teto",
+        "numerador": [
+          "v06004",
+          "v06001"
+        ],
+        "denominador": [
+          "v06001"
+        ]
+      },
+      "moradia_precaria": {
+        "tipo": "percentual_or",
+        "numerador": [
+          "v00002",
+          "v00050",
+          "v00051",
+          "v00052",
+          "v00236",
+          "v00237",
+          "v00238"
+        ],
+        "denominador": "v00001"
+      },
+      "analfabetismo": {
+        "tipo": "percentual",
+        "numerador": [
+          "v00853",
+          "v00855",
+          "v00857"
+        ],
+        "denominador": "v01006"
+      },
+      "infraestrutura": {
+        "tipo": "percentual_or",
+        "numerador": [
+          "v00311",
+          "v00312",
+          "v00313",
+          "v00314",
+          "v00315",
+          "v00316",
+          "v00112",
+          "v00113",
+          "v00114",
+          "v00115",
+          "v00116",
+          "v00117",
+          "v00118",
+          "v00399",
+          "v00400",
+          "v00401",
+          "v00402"
+        ],
+        "denominador": "v00001"
+      }
+    }
+  },
+  "densidade": {
+    "pesos": {
+      "residencial": 1.0,
+      "comercio_de_rua": 0.5,
+      "linhas_de_onibus": 0.5,
+      "centralidades": 1.0
+    },
+    "centralidades_zoneamento": [
+      "CR"
+    ],
+    "cnae_divisoes_fluxo": [
+      "47",
+      "56",
+      "96"
+    ],
+    "winsorizacao": [
+      0.01,
+      0.99
+    ]
+  },
+  "filtros": {
+    "declividade_max_pct": 8.0,
+    "distancia_rede_eletrica_max_m": 50.0,
+    "distancia_rede_agua_max_m": 100.0,
+    "buffer_refugio_existente_m": 600.0,
+    "buffer_refugio_existente_por_regional_m": {
+      "HIPERCENTRO": 400.0
+    },
+    "tipos_risco_veto": [
+      "RISCO DE ESCORREGAMENTO",
+      "RISCO INUNDAÇÕES"
+    ],
+    "_nao_aplicados": {
+      "largura_passeio_min_m": "sem dado — classificacao_calcada não tem largura (ADR-0014)",
+      "area_permeavel_min_m2": "sem dado — taxa_permeabilidade_solo é exigência legal por zona (ADR-0014)",
+      "distancia_bueiro_min_m": "sem dado — não há dataset de bueiros no catálogo aberto da PBH",
+      "arvore_adulta": "sem dado — inventário arbóreo não está no catálogo, NDVI usado como proxy"
+    }
+  },
+  "tipologia": {
+    "verde_ndvi_min": 0.35,
+    "origens_institucionais": [
+      "equipamento_institucional"
+    ],
+    "verde_origens": [
+      "parque",
+      "praca_ou_parque"
+    ]
+  },
+  "entregadores": {
+    "cnae_grupos": [
+      "5611",
+      "5612",
+      "5320"
+    ],
+    "_fora": {
+      "5620": "bufê e eventos, não é entrega por app",
+      "5211": "guarda-móveis, não tem relação",
+      "4930": "transporte rodoviário de carga pesada, não é entrega por app"
+    },
+    "raio_busca_m": 500,
+    "n_areas": 10
+  },
+  "fontes": {
+    "_nota": "Caminhos relativos a dados/entradas/, a pasta que sai do zip de dados publicado no Zenodo. As entradas já vêm recortadas para Belo Horizonte.",
+    "lst": "gee/lst_set_abr_2014-2024_h3.csv",
+    "lst_coluna": "lst_set_abr",
+    "lst_coluna_mun": "cd_mun",
+    "ndvi": "gee/ndvi_h3.csv",
+    "censo_dir": "ibge/censo_2022_agregados_por_setores",
+    "setores": "ibge/setores_censitarios_2022.gpkg",
+    "cnefe_h3": "ibge/cnefe_2022_domicilios_h3.parquet",
+    "malha_municipal": "ibge/malha_municipal_2024.gpkg",
+    "pbh_dir": "pbh/dados_abertos",
+    "pbh": {
+      "declividade": "declividade_trecho_segmentado_2015_acessibilidade.gpkg",
+      "area_risco": "area_risco_geologico.gpkg",
+      "rede_agua": "trecho_com_rede_agua.gpkg",
+      "rede_eletrica": "trecho_com_rede_eletrica.gpkg",
+      "vila_favela": "vila_favela.gpkg",
+      "ocupacao_irregular": "ocupacao_loteamento_irregular.gpkg",
+      "regional": "regiao_administrativa.gpkg",
+      "parques": "parques_municipais.gpkg",
+      "ponto_onibus": "ponto_de_onibus.gpkg",
+      "estacao_onibus": "estacao_de_onibus.gpkg",
+      "saude": "rede_de_assistencia_saude.gpkg",
+      "assistencia_social": "rede_protecao_basica_e_especial.gpkg",
+      "atividade_economica": "atividade_economica.gpkg",
+      "bairro": "bairro_oficial.gpkg",
+      "trecho_logradouro": "trecho_logradouro.gpkg",
+      "itinerario": "itinerario_transporte_coletivo.gpkg",
+      "prefeitura": "prefeitura_belo_horizonte.gpkg",
+      "sede_regional": "sede_regional.gpkg",
+      "direitos_humanos": "rede_referencia_direitos_humanos.gpkg",
+      "crear": "crear.gpkg",
+      "cultura": "equipamento_cultural.gpkg",
+      "esporte": "equipamento_esportivo.gpkg",
+      "turismo": "centro_atendimento_turista.gpkg",
+      "ivs_saude": "ivs_indice_vulnerabilidade_saude.gpkg",
+      "unidade_planejamento": "unidade_planejamento.gpkg",
+      "zoneamento": "zoneamento_11181.gpkg",
+      "centralidade_local": "centralidade_local_11181.gpkg",
+      "perto_de_casa": "programa_perto_casa.gpkg",
+      "galpao_reciclagem": "galpao_reciclagem.gpkg"
+    },
+    "recebidos_gclim": {
+      "bh_verde": "pbh/recebidos_gclim/bh_verde.gpkg",
+      "iap_referencia": "pbh/recebidos_gclim/iap_areas_protegidas.gpkg",
+      "area_vegetada": "pbh/recebidos_gclim/area_vegetada.gpkg",
+      "arvorometro": "pbh/recebidos_gclim/arvorometro_plantios.gpkg",
+      "inventario_arboreo": "pbh/recebidos_gclim/inventario_arboreo.gpkg"
+    },
+    "situacao_de_rua_h3": "pbh/recebidos_gclim/situacao_de_rua_h3.parquet",
+    "iqvu": "pbh/iqvu_1994_2016.csv"
+  },
+  "resfriamento": {
+    "bh_verde_destinacoes": [
+      "ELUP",
+      "PARQUE",
+      "PRAÇA",
+      "UNIDADE DE PRESERVACAO"
+    ],
+    "iap_camadas": [
+      "UNIDADE_FPMZB_20260109_SELECAO",
+      "UNIDADE_CONSERVACAO_AMBIENTAL_20250109_SELECAO"
+    ],
+    "tipos_area_verde": [
+      "PRAÇA",
+      "PARQUE"
+    ],
+    "area_minima_m2": 1000.0,
+    "refugios_existentes": [
+      {
+        "nome": "Rua dos Carijós, 679 (refúgio 2024)",
+        "lon": -43.941697,
+        "lat": -19.918453
+      },
+      {
+        "nome": "Av. Olegário Maciel, 742 (refúgio 2025)",
+        "lon": -43.944698,
+        "lat": -19.920399
+      },
+      {
+        "nome": "Rua Goiás, 156 a 186 (em implantação)",
+        "situacao": "em implantação",
+        "_fonte": "GCLIM, e-mail de 09/11/2026 (ADR-0040)",
+        "lon": -43.9361913,
+        "lat": -19.9247798
+      }
+    ]
+  },
+  "equipamentos": {
+    "camadas": [
+      {
+        "camada": "prefeitura",
+        "area": "Administração"
+      },
+      {
+        "camada": "sede_regional",
+        "area": "Administração"
+      },
+      {
+        "camada": "assistencia_social",
+        "area": "Assistência social e direitos",
+        "coluna": "SIGLA_CATEGORIA",
+        "valores": [
+          "CRAS",
+          "CREAS"
+        ]
+      },
+      {
+        "camada": "direitos_humanos",
+        "area": "Assistência social e direitos",
+        "coluna": "NOME_EQUIPAMENTO_CIDADANIA",
+        "excluir": [
+          "Programa Espaço da Cidadania"
+        ]
+      },
+      {
+        "camada": "crear",
+        "area": "Áreas de risco"
+      },
+      {
+        "camada": "saude",
+        "area": "Saúde",
+        "coluna": "CATEGORIA",
+        "valores": [
+          "CENTRO DE SAUDE",
+          "CENTRO DE SAUDE PPP",
+          "CENTRO DE ESPECIALIDADES MEDICAS",
+          "CENTRO DE ESPECIALIDADES ODONTOLOGICAS",
+          "CENTRO DE REFERENCIA EM SAUDE MENTAL",
+          "SERVICO DE URGENCIA PSIQUIATRICA NOTURNA",
+          "CENTRO DE CONVIVENCIA",
+          "UNIDADE DE PRONTO ATENDIMENTO",
+          "CENTRO DE CONTROLE DE ZOONOSES"
+        ]
+      },
+      {
+        "camada": "cultura",
+        "area": "Cultura, esporte e turismo"
+      },
+      {
+        "camada": "esporte",
+        "area": "Cultura, esporte e turismo",
+        "coluna": "TIPO",
+        "valores": [
+          "GINÁSIO"
+        ]
+      },
+      {
+        "camada": "turismo",
+        "area": "Cultura, esporte e turismo"
+      }
+    ]
+  },
+  "arborizacao": {
+    "pesos_componentes": {
+      "ndvi": 1.0,
+      "area_vegetada": 0.5,
+      "inventario_arboreo": 0.5,
+      "arvorometro": 0.5
+    },
+    "area_vegetada_classes": {
+      "DENSA": 1.0,
+      "VEGETACAO RASTEIRA OU AREA URBANA ARBORIZADA": 0.5,
+      "AUSENCIA DE VEGETACAO OU VEGETACAO SECA": 0.0
+    },
+    "winsorizacao": [
+      0.01,
+      0.99
+    ]
+  },
+  "exposicao": {
+    "beta": 1.0,
+    "pesos_componentes": {
+      "situacao_de_rua": 1.0,
+      "centralidades": 1.0,
+      "fluxo": 1.0,
+      "galpoes": 0.5
+    },
+    "galpao_raio_m": 800,
+    "winsorizacao": [
+      0.01,
+      0.99
+    ]
+  },
+  "documentacao_fontes": [
+    [
+      "Critério ilha de calor (peso 0,30)",
+      "Temperatura de superfície (LST), Landsat 8 e 9",
+      "USGS/NASA, processado no Google Earth Engine pelo WRI Brasil",
+      "setembro a abril, 2014 a 2024",
+      "Média da temperatura de superfície por hexágono."
+    ],
+    [
+      "Critério vulnerabilidade (peso 0,25)",
+      "Índice de Qualidade de Vida Urbana (IQVU-BH), série nova",
+      "PBH",
+      "2016",
+      "IQVU de cada Unidade de Planejamento, invertido (quanto pior a qualidade de vida, mais vulnerável) e levado ao hexágono pela média ponderada pela área. Metade do critério."
+    ],
+    [
+      "Critério vulnerabilidade (peso 0,25)",
+      "Censo Demográfico, agregados por setores censitários (Características do domicílio, parte 2)",
+      "IBGE",
+      "2022",
+      "Percentual de domicílios particulares permanentes ocupados (v00001) com pelo menos uma carência: esgoto em fossa, vala, rio ou outra forma, ou sem banheiro (v00311 a v00316); água de poço, nascente, carro-pipa, chuva, rio ou outra forma (v00112 a v00118); lixo queimado, enterrado, jogado em terreno ou outro destino (v00399 a v00402). Levado ao hexágono pela média ponderada por domicílios. Metade do critério."
+    ],
+    [
+      "Critério cobertura vegetal (peso 0,15)",
+      "NDVI, Landsat 8 e 9",
+      "USGS/NASA, processado no Google Earth Engine pelo WRI Brasil",
+      "2020 a 2024",
+      "NDVI médio por hexágono, peso 1 no critério."
+    ],
+    [
+      "Critério cobertura vegetal (peso 0,15)",
+      "Área vegetada, classificação do uso do solo (CBERS-4)",
+      "PBH/SMPU, enviada pela GCLIM",
+      "2025",
+      "Fração do hexágono com vegetação, ponderada pela classe, peso 0,5."
+    ],
+    [
+      "Critério cobertura vegetal (peso 0,15)",
+      "Inventário arbóreo (cadastro arbóreo)",
+      "PBH, enviado pela GCLIM",
+      "exportação de 21/10/2026",
+      "Árvores vivas por km², sem tocos e sem registros excluídos, peso 0,5."
+    ],
+    [
+      "Critério cobertura vegetal (peso 0,15)",
+      "Arvorômetro (plantios)",
+      "PBH, enviado pela GCLIM",
+      "2026",
+      "Mudas plantadas por km², peso 0,5."
+    ],
+    [
+      "Critério distância ao resfriamento (peso 0,15)",
+      "BH Verde (áreas consolidadas: parques, praças, ELUP e unidades de preservação), áreas protegidas do IAP e refúgios existentes",
+      "PBH e GCLIM",
+      "2025 e 2026",
+      "Caminhada pela rede de ruas até a área de resfriamento mais próxima, limitada a 800 m. Entram os 2 refúgios implantados e o da Rua Goiás, em implantação."
+    ],
+    [
+      "Critério densidade e fluxo (peso 0,10)",
+      "Censo Demográfico, moradores por setor (v01006)",
+      "IBGE",
+      "2022",
+      "Moradores por km², peso 1."
+    ],
+    [
+      "Critério densidade e fluxo (peso 0,10)",
+      "Atividades econômicas licenciadas",
+      "PBH, dados abertos",
+      "2026",
+      "Estabelecimentos de comércio varejista, alimentação e serviços pessoais (divisões CNAE 47, 56 e 96), sem MEI, peso 0,5."
+    ],
+    [
+      "Critério densidade e fluxo (peso 0,10)",
+      "Itinerários do transporte coletivo",
+      "PBH, dados abertos",
+      "2026",
+      "Linhas de ônibus distintas que cruzam o hexágono, peso 0,5."
+    ],
+    [
+      "Critério densidade e fluxo (peso 0,10)",
+      "Zoneamento (Lei 11.181/2019), centralidades locais e Programa Perto de Casa",
+      "PBH, dados abertos",
+      "2026",
+      "Fração do hexágono em centralidade, peso 1."
+    ],
+    [
+      "Critério equipamentos (peso 0,05)",
+      "Equipamentos públicos: prefeitura e sedes regionais, CRAS e CREAS, direitos humanos, CREAR, saúde, cultura, esporte e turismo",
+      "PBH, dados abertos, pela lista da GCLIM",
+      "2026",
+      "Número de equipamentos no hexágono."
+    ],
+    [
+      "Moradores e demanda da seleção",
+      "Censo Demográfico (v01006) e Cadastro Nacional de Endereços (CNEFE)",
+      "IBGE",
+      "2022",
+      "Moradores dos setores distribuídos nos hexágonos pelos endereços de domicílios do CNEFE (interpolação dasimétrica)."
+    ],
+    [
+      "Exposição na demanda da seleção",
+      "Abordagens de pessoas em situação de rua",
+      "PBH/SMASDH, enviada pela GCLIM",
+      "janeiro a julho de 2026",
+      "Abordagens por km², um dos quatro componentes da exposição."
+    ],
+    [
+      "Exposição na demanda da seleção",
+      "Galpões de reciclagem",
+      "PBH, dados abertos",
+      "2026",
+      "Proximidade ao galpão, de 1 junto a ele a 0 a 800 m, peso 0,5 na exposição. Os outros componentes são as centralidades e o fluxo do critério de densidade."
+    ],
+    [
+      "Filtros dos locais candidatos",
+      "Declividade dos trechos de logradouro, redes de água e de energia, áreas de risco geológico",
+      "PBH, dados abertos",
+      "declividade de 2015; demais de 2025 e 2026",
+      "Declividade até 8%, rede de água a até 100 m, rede elétrica a até 50 m e fora de área de risco de escorregamento ou inundação."
+    ],
+    [
+      "Locais candidatos",
+      "Pontos e estações de ônibus, parques e praças, equipamentos públicos e cruzamentos de vias",
+      "PBH, dados abertos",
+      "2026",
+      "Cada local dos hexágonos de nível V a VII vira um candidato."
+    ],
+    [
+      "Caminhadas (raio de alcance, distância mínima, áreas de busca e de influência)",
+      "Rede de caminhada do OpenStreetMap",
+      "Colaboradores do OpenStreetMap",
+      "baixada em setembro de 2026",
+      "Todas as distâncias de caminhada do estudo."
+    ],
+    [
+      "Regionais, bairros, vilas e favelas",
+      "Regiões administrativas, bairros oficiais, vilas e favelas e ocupações",
+      "PBH, dados abertos",
+      "2026",
+      "Regional e bairro de cada área; marcação das áreas que pedem escuta comunitária."
+    ],
+    [
+      "Malha de análise",
+      "Grade hexagonal H3, resolução 9 (cerca de 0,1 km² por hexágono)",
+      "Uber H3",
+      "",
+      "Unidade de todos os critérios e do índice."
+    ]
+  ]
+}
