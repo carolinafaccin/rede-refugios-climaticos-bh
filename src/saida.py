@@ -2,8 +2,8 @@
 
 Consome: a seleção final e o índice por hexágono.
 Produz:  um GeoPackage com as camadas do produto, numeradas na ordem do
-         método, com a descrição de cada coluna gravada no próprio arquivo
-         (ADR-0041), e o dicionário de dados em xlsx, com as abas camadas,
+         método, com a descrição de cada coluna gravada no próprio arquivo,
+         e o dicionário de dados em xlsx, com as abas camadas,
          dicionario, fontes e metadados.
 Rodar:   python -m src.pipeline <cidade> --only saida
 """
@@ -82,7 +82,7 @@ DICIONARIO = {
     "densidade_centralidades": ("Subcomponente da densidade: fração da célula em centralidade regional, local ou do Programa Perto de Casa", "0 a 1"),
 }
 
-# Camadas do GeoPackage, na ordem do método (ADR-0041). O número na frente do
+# Camadas do GeoPackage, na ordem do método. O número na frente do
 # nome agrupa as camadas no QGIS, que lista em ordem alfabética: 1 é o
 # resultado, 2 o índice e 3 o que o recálculo da rede usa. Cada
 # camada leva só as colunas do seu passo; as que faltarem na origem ficam de

@@ -17,7 +17,7 @@ pedestres da cidade.
 Não há contagem de fluxo publicada, então ele é estimado por dois proxies. O
 comércio de rua mede fluxo de destino e as linhas de ônibus sobrepostas medem
 fluxo de passagem. Os dois se correlacionam 0,598 entre si, ou seja, não são
-redundantes. Desde a v3 (ADR-0031) entra também a fração da célula em
+redundantes. Desde a v3 entra também a fração da célula em
 centralidade, a pedido da GCLIM: centralidade regional (manchas CR do
 zoneamento da Lei 11.181/2019), centralidade local e perímetros do Programa
 Perto de Casa, onde a prefeitura concentra o fluxo e a requalificação urbana.
@@ -92,9 +92,9 @@ def calcular(cfg, grade) -> pd.Series:
     w = bruto.clip(lower=bruto.quantile(lo), upper=bruto.quantile(hi), axis=1)
     norm = (w - w.min()) / (w.max() - w.min())
 
-    # Pesos pela regra do ADR-0029, relativos entre si: moradia e
+    # Pesos pela regra única de subpesos, relativos entre si: moradia e
     # centralidade valem 1; comércio e ônibus, as duas metades do fluxo,
-    # 0,5 cada, como no ADR-0019.
+    # 0,5 cada.
     pesos = cfg.densidade["pesos"]
     combinado = sum(norm[nome] * peso for nome, peso in pesos.items()) / sum(pesos.values())
     return combinado.reindex(grade["h3_id"]).rename("densidade")

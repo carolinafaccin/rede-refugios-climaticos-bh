@@ -36,7 +36,7 @@ def _pontos_de_onibus(cfg) -> gpd.GeoDataFrame:
 
 
 def _areas_verdes(cfg, poligonos: bool = False) -> gpd.GeoDataFrame:
-    """Parques municipais e áreas verdes públicas do BH Verde (ADR-0032).
+    """Parques municipais e áreas verdes públicas do BH Verde.
 
     Por padrão, um ponto dentro de cada área, garantidamente sobre o
     polígono, que é o candidato. Com `poligonos`, devolve as próprias áreas,
@@ -118,7 +118,7 @@ def gerar(cfg, demanda: pd.DataFrame, grade: gpd.GeoDataFrame) -> gpd.GeoDataFra
         atuais = gpd.GeoDataFrame(
             geometry=[Point(r["lon"], r["lat"]) for r in pontos], crs="EPSG:4326"
         ).to_crs(cfg.crs)
-        # Nas regionais com espaçamento próprio (ADR-0038), o afastamento dos
+        # Nas regionais com espaçamento próprio, o afastamento dos
         # refúgios já implantados segue o mesmo valor.
         buffer = pd.Series(cfg.filtros["buffer_refugio_existente_m"], index=dentro.index)
         if por_regional := cfg.filtros.get("buffer_refugio_existente_por_regional_m"):

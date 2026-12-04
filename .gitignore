@@ -1,9 +1,7 @@
-# Dados: baixe do Zenodo e descompacte na raiz (ver README)
-dados/
-*.gpkg
-*.parquet
-*.graphml
-*.csv
+# Saídas que o cálculo refaz e que ficam fora do repositório (ver README)
+dados/saidas/*/3_resultados/
+dados/saidas/testes/
+dados/saidas/insumos/overpass/
 *.zip
 
 # Configuração local

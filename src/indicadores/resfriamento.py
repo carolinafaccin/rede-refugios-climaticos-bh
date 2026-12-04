@@ -6,7 +6,7 @@ Consome: as áreas verdes públicas do BH Verde enviadas pela GCLIM, os parques
 Produz:  Series `distancia_resfriamento` (metros) indexada por h3_id.
 Sentido: direto — mais longe do resfriamento é mais prioritário.
 
-Desde a v3 (ADR-0032) a infraestrutura de resfriamento é a base do BH Verde
+Desde a v3 a infraestrutura de resfriamento é a base do BH Verde
 que a GCLIM mandou (1.994 áreas: ELUP, parque, praça e unidade de
 preservação), mais as unidades das camadas do Índice de Áreas Protegidas.
 Antes era o recorte aberto do BH Verde, só praças e parques.
@@ -18,7 +18,7 @@ para as mesmas áreas já atendidas por um refúgio recém-implantado.
 Os dois refúgios já implantados, na Rua dos Carijós, 679 e na Avenida Olegário
 Maciel, 742, entram pela lista `resfriamento.refugios_existentes`, com as
 coordenadas do cadastro de endereços da PBH. Desde a v4 a lista tem também o
-refúgio em implantação na Rua Goiás, marcado com `situacao` (ADR-0040). Se a
+refúgio em implantação na Rua Goiás, marcado com `situacao`. Se a
 lista estiver vazia, o critério considera apenas parques e praças.
 """
 

@@ -2,12 +2,12 @@
 
 Consome: as camadas da PBH listadas em `equipamentos.camadas`, cada uma com o
          filtro de categoria que a deixa só com os equipamentos da lista da
-         GCLIM (ADR-0025).
+         GCLIM.
 Produz:  Series `equipamentos` (contagem por célula) indexada por h3_id.
 Sentido: direto — mais equipamentos é mais prioritário.
 
 A mesma lista alimenta os candidatos de origem `equipamento_institucional` e,
-por eles, a tipologia Institucional na Etapa C. Escola não entra: a GCLIM
+por eles, a tipologia Institucional na Etapa 3. Escola não entra: a GCLIM
 prefere não levar movimento para a frente das escolas (reunião de 14/10/2026).
 """
 

@@ -1,4 +1,4 @@
-"""Exposição: quem está na rua e circulando, além de quem mora (ADR-0033).
+"""Exposição: quem está na rua e circulando, além de quem mora.
 
 Consome: as abordagens de pessoas em situação de rua da SMASDH (jan a jul de
          2026), as centralidades e os proxies de fluxo do critério de
@@ -15,7 +15,7 @@ na seleção como demanda ponderada:
 
 Com beta = 1, um hexágono com exposição máxima conta o dobro dos seus
 moradores. A meta de 80% continua medida em moradores. Galpões pesam 0,5 pela
-regra do ADR-0029: são só oito, mal distribuídos, e a própria GCLIM pediu peso
+regra única de subpesos: são só oito, mal distribuídos, e a própria GCLIM pediu peso
 menor para eles.
 """
 

@@ -198,7 +198,7 @@ def etapa_saida(cfg):
         demanda_h3["demanda"] = exposicao.demanda(cfg, pop, expo["exposicao"]).reindex(demanda_h3.index)
 
     # Subcomponentes dos três critérios compostos, nas unidades de origem,
-    # para a prefeitura ver o que pesa em cada hexágono (ADR-0041). Não
+    # para a prefeitura ver o que pesa em cada hexágono. Não
     # entram em nenhuma conta: o índice usa os critérios de `demanda`.
     vb, ab, db = vulnerabilidade.brutos(cfg, g), arborizacao.brutos(cfg, g), densidade.componentes(cfg, g)
     sub = pd.DataFrame({
@@ -217,13 +217,13 @@ def etapa_saida(cfg):
 
     # Em vez do ponto exato, a prefeitura recebe a região onde procurar o
     # local (área de busca) e a região que o refúgio atende (área de
-    # influência), as duas medidas pela rede de caminhada (ADR-0024).
+    # influência), as duas medidas pela rede de caminhada.
     sel = gpd.read_parquet(cfg.etapa("selecao"))
     rede = selecao.rede_caminhada(cfg)
     busca = selecao.areas_por_percurso(cfg, sel, cfg.metas["area_de_busca_m"], rede)
     influencia = selecao.areas_por_percurso(cfg, sel, selecao.raio_de(cfg, sel["tipologia"]), rede)
 
-    # O que o recálculo da rede no QGIS precisa (ADR-0041): a tipologia e a
+    # O que o recálculo da rede no QGIS precisa: a tipologia e a
     # regional de cada elegível, os que disputam a seleção e as distâncias
     # de caminhada que a seleção mede.
     regionais = _regionais(cfg)

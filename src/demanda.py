@@ -1,6 +1,6 @@
 """Normaliza os critérios e calcula o Índice de Prioridade Territorial.
 
-Consome: uma Series por critério da Etapa A, indexada por h3_id.
+Consome: uma Series por critério da Etapa 1, indexada por h3_id.
 Produz:  DataFrame com cada critério normalizado, o IPR e o nível de 1 a 7.
 Rodar:   python -m src.pipeline <cidade> --only demanda
 
@@ -11,7 +11,7 @@ alto signifique sempre mais prioridade. O IPR é a soma ponderada e varia
 entre 0 e 1 por construção.
 
 Critério listado em `metas.saturacao_m` é cortado no teto antes da
-normalização (ADR-0023). Sem isso, uma cauda longa de poucas células joga o
+normalização. Sem isso, uma cauda longa de poucas células joga o
 resto da cidade perto de zero e o critério perde o peso que deveria ter.
 """
 

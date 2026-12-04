@@ -6,9 +6,8 @@ Produz:  um objeto Config usado por todos os demais módulos.
 Rodar:   from src.config import carregar; cfg = carregar("belo_horizonte")
 
 Por padrão as entradas ficam em `dados/entradas/` e as saídas em
-`dados/saidas/`, na raiz do repositório: é a pasta que sai do zip de dados
-publicado no Zenodo. Para usar outras pastas, crie `config/config.local.json`
-a partir de `config/config.local.json.example`.
+`dados/saidas/`, na raiz do repositório, onde os dados da v4 já estão.
+Para usar outras pastas, crie `config/config.local.json` a partir de `config/config.local.json.example`.
 """
 
 from __future__ import annotations
@@ -63,7 +62,7 @@ class Config:
     sources_dir: Path
     outputs_dir: Path
     # Linhas da aba "fontes" do dicionário de dados: uso, base, produtor,
-    # período e o que entrou (ADR-0041). Só documentação; nada lê daqui.
+    # período e o que entrou. Só documentação; nada lê daqui.
     documentacao_fontes: list = field(default_factory=list)
 
     @property

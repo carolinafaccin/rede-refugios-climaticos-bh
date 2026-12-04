@@ -8,7 +8,7 @@ Consome: fontes.ndvi — NDVI médio por célula H3 res9, Landsat 8/9, composiç
 Produz:  Series `arborizacao` (0 a 1, mais é mais verde) indexada por h3_id.
 Sentido: invertido — menos verde é mais prioritário.
 
-Desde a v3 (ADR-0030 e ADR-0036) o critério cruza quatro componentes, como
+Desde a v3 o critério cruza quatro componentes, como
 pediu a GCLIM: o NDVI, com peso 1, e com peso 0,5 a fração da célula com
 vegetação na classificação da SMPU (densa conta inteira, rasteira ou urbana
 arborizada pela metade), a densidade de árvores do inventário arbóreo e a
@@ -17,13 +17,14 @@ porque a área vegetada mistura terreno público e privado, que pode ser
 impermeabilizado, o inventário ainda não cobre a cidade toda e o plantio
 recente ainda não dá sombra.
 
-O NDVI sozinho continua servindo à Etapa C, na atribuição da tipologia Verde
-(`ndvi`), e de proxy para presença de árvore adulta na Etapa B.
+O NDVI sozinho continua servindo à Etapa 3, na atribuição da tipologia Verde
+(`ndvi`), e de proxy para presença de árvore adulta na Etapa 2.
 """
 
 import geopandas as gpd
 import pandas as pd
 
+from ..leitura import ler_camada
 from .componentes import fracao_coberta, media_ponderada, winsor_minmax
 
 
@@ -37,7 +38,7 @@ def ndvi(cfg, grade) -> pd.Series:
 
 def area_vegetada(cfg, grade) -> pd.Series:
     classes = cfg.arborizacao["area_vegetada_classes"]
-    v = gpd.read_file(cfg.gclim("area_vegetada"), columns=["reclass_25"]).to_crs(cfg.crs)
+    v = ler_camada(cfg.gclim("area_vegetada"), ["reclass_25"]).to_crs(cfg.crs)
     v["peso"] = v["reclass_25"].map(classes).fillna(0.0)
     return fracao_coberta(grade, v[v["peso"] > 0], valor="peso").rename("area_vegetada")
 

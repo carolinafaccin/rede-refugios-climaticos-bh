@@ -1,4 +1,4 @@
-"""Seleção do script de recálculo no QGIS (ADR-0041), num caso pequeno."""
+"""Seleção do script de recálculo no QGIS, num caso pequeno."""
 
 import sys
 from pathlib import Path

@@ -1,7 +1,7 @@
 """Apoio comum aos critérios que juntam mais de um componente.
 
 Todo componente vai a 0 a 1 por min-max winsorizado e entra numa média
-ponderada. A regra dos pesos é uma só em todo o índice (ADR-0029): componente
+ponderada. A regra dos pesos é uma só em todo o índice: componente
 principal vale 1, e componente que a GCLIM apontou como defasado ou incompleto
 vale 0,5. Célula sem valor num componente fica com a média dos que tem.
 """

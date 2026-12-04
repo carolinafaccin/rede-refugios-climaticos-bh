@@ -59,7 +59,7 @@ def _alcance(g: nx.MultiDiGraph, no: int, metros: float) -> set:
 
 
 def raio_de(cfg, tipologia: pd.Series) -> pd.Series:
-    """Raio de influência de cada área pela tipologia (ADR-0026)."""
+    """Raio de influência de cada área pela tipologia."""
     por_tipo = cfg.metas.get("raio_por_tipologia", {})
     return tipologia.map(por_tipo).fillna(cfg.metas["raio_cobertura_m"])
 
@@ -72,7 +72,7 @@ def areas_por_percurso(cfg, sel: gpd.GeoDataFrame, metros,
     polígono é o conjunto dos trechos da rede de caminhada com as duas pontas
     dentro do alcance, alargados em 15 m para cobrir a calçada e o lote da
     esquina. Serve para entregar uma região, e não um ponto exato, sem mexer
-    nos pontos da seleção (ADR-0024).
+    nos pontos da seleção.
     """
     g = g if g is not None else rede_caminhada(cfg)
     nos = _nos_mais_proximos(cfg, sel, g)
@@ -191,7 +191,7 @@ def tabelas_para_recalculo(cfg, cand: gpd.GeoDataFrame, grade_gdf: gpd.GeoDataFr
     """As distâncias de caminhada que a seleção usa, como duas tabelas.
 
     Servem para refazer a seleção no QGIS sem a rede de caminhada
-    (`recalcular_rede.py`, ADR-0041). `cobertura` liga cada candidato aos
+    (`recalcular_rede.py`). `cobertura` liga cada candidato aos
     hexágonos que ele alcança até `raio_max`; `vizinhos` liga cada candidato
     aos outros candidatos a até `espacamento_max`. As distâncias são as mesmas
     da seleção: do nó do candidato ao nó do hexágono ou do outro candidato.
@@ -243,17 +243,16 @@ def selecionar_por_tipologia(
     de `atribuir_tipologia`, calculada antes da seleção.
 
     Cada candidato cobre a população a até `raio_cobertura_m` de percurso,
-    800 m para todas as tipologias desde a v4 (ADR-0037). Com
-    `raio_por_tipologia` no JSON, cada tipologia usa o seu, como na v3
-    (ADR-0026).
+    800 m para todas as tipologias desde a v4. Com
+    `raio_por_tipologia` no JSON, cada tipologia usa o seu, como na v3.
 
-    Com `demanda` (ADR-0033), o ganho de cada candidato é medido na demanda
+    Com `demanda`, o ganho de cada candidato é medido na demanda
     ponderada pela exposição, e não só em moradores, o que leva mais áreas
     para onde há gente na rua e circulando. A meta de 80% e a coluna
     `pop_coberta_acumulada` continuam em moradores.
 
     Com `regional` (a regional de cada candidato), duas regras valem só para
-    os urbanos de algumas regionais (ADR-0038): `espacamento_por_regional`
+    os urbanos de algumas regionais: `espacamento_por_regional`
     troca o espaçamento mínimo do urbano candidato naquela regional, e
     `minimo_urbanos_por_regional` escolhe ali, antes da fase 1, os urbanos que
     faltarem para o mínimo. Esses urbanos contam dentro dos 90 da meta.
@@ -278,7 +277,7 @@ def selecionar_por_tipologia(
     soma_dem = lambda nos: sum(dem_por_no.get(n, 0.0) for n in nos)
 
     # Espaçamento de cada candidato: o geral, ou o da regional para os
-    # urbanos das regionais listadas (ADR-0038). Guarda-se um conjunto de nós
+    # urbanos das regionais listadas. Guarda-se um conjunto de nós
     # bloqueados por valor de espaçamento.
     espac = p["espacamento_minimo_m"]
     por_regional = p.get("espacamento_por_regional", {})
@@ -442,7 +441,7 @@ def marcar_vistoria(cfg, sel: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
     vistoriada: água, invasão, pessoas em situação de vulnerabilidade social e
     depredação, como 1 ou 0. Não muda a ordem da seleção. A GCLIM pediu esses
     itens para ler o nível de enfrentamento de cada local, e eles servem para
-    a vistoria em campo (ADR-0032).
+    a vistoria em campo.
     """
     from .indicadores.resfriamento import bh_verde
 

@@ -1,1 +1,6 @@
 * text=auto eol=lf
+
+# Dados ficam byte a byte como foram gerados (os CSVs do IBGE usam CRLF) e o
+# git não tenta mostrar diferenças de texto neles.
+dados/** -text -diff
+resultados/** -text -diff

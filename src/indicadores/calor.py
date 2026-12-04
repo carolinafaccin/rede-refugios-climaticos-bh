@@ -6,10 +6,10 @@ Consome: fontes.lst — temperatura de superfície média por célula H3 res9, u
 Produz:  Series `calor` (°C) indexada por h3_id.
 Sentido: direto — mais quente é mais prioritário.
 
-Desde a v3 (ADR-0035) a LST é a média de setembro a abril de 2014 a 2024,
+Desde a v3 a LST é a média de setembro a abril de 2014 a 2024,
 Landsat 8/9, a estação quente do projeto Calor e Saúde. Até a v2 era a média
 de todas as imagens de 2014 a 2024, sem filtro sazonal; uma rodada
-intermediária da v3 usou agosto a dezembro (ADR-0028).
+intermediária da v3 usou agosto a dezembro.
 """
 
 import pandas as pd

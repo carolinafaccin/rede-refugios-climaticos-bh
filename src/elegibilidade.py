@@ -16,6 +16,8 @@ from __future__ import annotations
 import geopandas as gpd
 import pandas as pd
 
+from .leitura import ler_camada
+
 
 def _numerico(s: pd.Series) -> pd.Series:
     """Colunas numéricas da PBH vêm como texto, às vezes com vírgula decimal."""
@@ -23,9 +25,7 @@ def _numerico(s: pd.Series) -> pd.Series:
 
 
 def _declividade(cfg, cand: gpd.GeoDataFrame) -> pd.Series:
-    vias = gpd.read_file(
-        cfg.pbh("declividade"), columns=["DECLIVIDADE_PERCENTUAL"]
-    ).to_crs(cfg.crs)
+    vias = ler_camada(cfg.pbh("declividade"), ["DECLIVIDADE_PERCENTUAL"]).to_crs(cfg.crs)
     vias["declividade_pct"] = _numerico(vias["DECLIVIDADE_PERCENTUAL"])
     vias = vias.dropna(subset=["declividade_pct"])[["declividade_pct", "geometry"]]
 

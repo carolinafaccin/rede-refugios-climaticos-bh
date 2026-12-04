@@ -6,7 +6,7 @@ Consome: fontes.censo_dir — agregados por setor do Censo 2022; no método
 Produz:  Series `vulnerabilidade` (0 a 1) indexada por h3_id.
 Sentido: direto — mais vulnerável é mais prioritário.
 
-Desde a v3 o método padrão é o pedido pela GCLIM (ADR-0027): média de três
+Desde a v3 o método padrão é o pedido pela GCLIM: média de três
 componentes de 0 a 1, o Índice de Vulnerabilidade da Saúde (IVS-BH), o Índice
 de Qualidade de Vida Urbana (IQVU-BH) invertido e o saneamento do Censo 2022.
 O método anterior, de quatro componentes do Censo, segue disponível com
@@ -26,7 +26,7 @@ Todos os componentes são percentuais ou médias, portanto variáveis intensivas
 e vão para a célula por média ponderada por domicílios.
 
 Cada componente é winsorizado nos percentis 1 e 99 antes de ir para 0 a 1,
-como no ADR-0012 do índice de injustiça climática. Sem isso, poucos setores
+como no índice de injustiça climática. Sem isso, poucos setores
 extremos comprimem todo o resto contra o zero: em Belo Horizonte a mediana do
 critério cai de 0,071 para 0,025.
 """
@@ -114,7 +114,7 @@ def iqvu(cfg, grade) -> pd.Series:
 
 def brutos(cfg, grade) -> pd.DataFrame:
     """IQVU-BH e saneamento nas unidades de origem, por célula, para conferir
-    o critério no GeoPackage (camada de subcomponentes, ADR-0041)."""
+    o critério no GeoPackage (camada de subcomponentes)."""
     saneamento = interpolar_intensiva(ponte(cfg, grade), _por_setor(cfg)[["infraestrutura"]])["infraestrutura"]
     fora = pd.DataFrame(index=pd.Index(grade["h3_id"], name="h3_id"))
     fora["iqvu"] = iqvu(cfg, grade).to_numpy()
@@ -135,7 +135,7 @@ def componentes(cfg, grade) -> pd.DataFrame:
 
 def calcular(cfg, grade) -> pd.Series:
     if cfg.vulnerabilidade.get("metodo", "censo") == "ivs_iqvu_saneamento":
-        # IVS-BH com peso 0,5 (ADR-0029): é de 2012, sobre o Censo 2010. Com
+        # IVS-BH com peso 0,5: é de 2012, sobre o Censo 2010. Com
         # peso 0 ele sai, que é o teste sem IVS pedido na reunião de 27/10.
         from .componentes import media_ponderada
 

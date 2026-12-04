@@ -22,7 +22,7 @@
         "HIPERCENTRO": 9
       },
       "meta_cobertura": 0.8,
-      "_minimo_urbanos_por_regional": "9 novos + 2 já implantados + 1 em implantação = 12 refúgios no Hipercentro (ADR-0038 e ADR-0040)"
+      "_minimo_urbanos_por_regional": "9 novos + 2 já implantados + 1 em implantação = 12 refúgios no Hipercentro"
     },
     "cota_minima_por_regional": 0,
     "preferencia_de_origem": [
@@ -170,8 +170,8 @@
       "RISCO INUNDAÇÕES"
     ],
     "_nao_aplicados": {
-      "largura_passeio_min_m": "sem dado — classificacao_calcada não tem largura (ADR-0014)",
-      "area_permeavel_min_m2": "sem dado — taxa_permeabilidade_solo é exigência legal por zona (ADR-0014)",
+      "largura_passeio_min_m": "sem dado — classificacao_calcada não tem largura",
+      "area_permeavel_min_m2": "sem dado — taxa_permeabilidade_solo é exigência legal por zona",
       "distancia_bueiro_min_m": "sem dado — não há dataset de bueiros no catálogo aberto da PBH",
       "arvore_adulta": "sem dado — inventário arbóreo não está no catálogo, NDVI usado como proxy"
     }
@@ -201,7 +201,7 @@
     "n_areas": 10
   },
   "fontes": {
-    "_nota": "Caminhos relativos a dados/entradas/, a pasta que sai do zip de dados publicado no Zenodo. As entradas já vêm recortadas para Belo Horizonte.",
+    "_nota": "Caminhos relativos a dados/entradas/, no próprio repositório. As entradas já vêm recortadas para Belo Horizonte; as que passariam de 100 MB estão em GeoParquet.",
     "lst": "gee/lst_set_abr_2014-2024_h3.csv",
     "lst_coluna": "lst_set_abr",
     "lst_coluna_mun": "cd_mun",
@@ -212,7 +212,7 @@
     "malha_municipal": "ibge/malha_municipal_2024.gpkg",
     "pbh_dir": "pbh/dados_abertos",
     "pbh": {
-      "declividade": "declividade_trecho_segmentado_2015_acessibilidade.gpkg",
+      "declividade": "declividade_trecho_segmentado_2015_acessibilidade.parquet",
       "area_risco": "area_risco_geologico.gpkg",
       "rede_agua": "trecho_com_rede_agua.gpkg",
       "rede_eletrica": "trecho_com_rede_eletrica.gpkg",
@@ -245,7 +245,7 @@
     "recebidos_gclim": {
       "bh_verde": "pbh/recebidos_gclim/bh_verde.gpkg",
       "iap_referencia": "pbh/recebidos_gclim/iap_areas_protegidas.gpkg",
-      "area_vegetada": "pbh/recebidos_gclim/area_vegetada.gpkg",
+      "area_vegetada": "pbh/recebidos_gclim/area_vegetada.parquet",
       "arvorometro": "pbh/recebidos_gclim/arvorometro_plantios.gpkg",
       "inventario_arboreo": "pbh/recebidos_gclim/inventario_arboreo.gpkg"
     },
@@ -282,7 +282,7 @@
       {
         "nome": "Rua Goiás, 156 a 186 (em implantação)",
         "situacao": "em implantação",
-        "_fonte": "GCLIM, e-mail de 09/11/2026 (ADR-0040)",
+        "_fonte": "GCLIM, e-mail de 09/11/2026",
         "lon": -43.9361913,
         "lat": -19.9247798
       }
