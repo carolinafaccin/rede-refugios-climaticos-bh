@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Para citar este código e estes dados, use a referência abaixo."
+title: "Rede de refúgios climáticos de Belo Horizonte: código e dados (v4)"
+authors:
+  - name: "WRI Brasil"
+repository-code: "https://github.com/carolinafaccin/rede-refugios-climaticos-bh"
+license: MIT
+year: 2026
